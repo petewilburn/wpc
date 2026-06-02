@@ -19,6 +19,7 @@ const STATIC_LAST_MODIFIED: Record<string, string> = {
   "/resources/guides": "2026-04-21",
   "/resources/blog": "2026-04-21",
   "/resources/case-studies": "2026-04-21",
+  "/products/verdict": "2026-05-20",
 }
 
 function lastModForStatic(path: string): Date {
@@ -35,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/resources/guides`, lastModified: lastModForStatic("/resources/guides"), changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE_URL}/resources/blog`, lastModified: lastModForStatic("/resources/blog"), changeFrequency: "weekly", priority: 0.6 },
     { url: `${BASE_URL}/resources/case-studies`, lastModified: lastModForStatic("/resources/case-studies"), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE_URL}/products/verdict`, lastModified: lastModForStatic("/products/verdict"), changeFrequency: "monthly", priority: 0.7 },
   ]
 
   const capabilityPages: MetadataRoute.Sitemap = capabilities.map((cap) => ({
