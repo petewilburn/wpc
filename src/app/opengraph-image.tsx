@@ -1,15 +1,13 @@
 import { ImageResponse } from "next/og"
 import { loadInterBold } from "@/lib/og-fonts"
 
-// Brand colors mirrored from src/app/globals.css. CSS variables don't
-// resolve inside ImageResponse JSX (Satori parses raw style objects), so
-// these hex values are the documented exception to the no-raw-colors rule.
-const BRAND_DARK_BG = "#0f1720" // --color-dark-bg
-const BRAND_PRIMARY = "#eed202" // --color-primary
-const BRAND_HEADING = "#ffffff" // --color-dark-heading
-const BRAND_MUTED = "#94a3b8"   // --color-dark-muted
+// Brand colors mirrored from src/app/globals.css (Kit 19: Gold on Deep Navy).
+const BRAND_DARK_BG = "#050f2a"
+const BRAND_PRIMARY = "#e5d1b3"
+const BRAND_HEADING = "#f5f5f5"
+const BRAND_MUTED = "#8d9fb8"
 
-export const alt = "Wilburn Pacific"
+export const alt = "Wilburn Pacific Company"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -34,28 +32,28 @@ export default async function Image() {
         <div
           style={{
             color: BRAND_PRIMARY,
-            fontSize: 36,
-            letterSpacing: "0.1em",
+            fontSize: 28,
+            letterSpacing: "0.24em",
             textTransform: "uppercase",
-            marginBottom: 24,
+            marginBottom: 28,
           }}
         >
-          Wilburn Pacific
+          Wilburn Pacific Company
         </div>
         <div
           style={{
             color: BRAND_HEADING,
-            fontSize: 92,
-            lineHeight: 1.05,
+            fontSize: 72,
+            lineHeight: 1.1,
             fontWeight: 700,
             marginBottom: 32,
-            maxWidth: 1000,
+            maxWidth: 960,
           }}
         >
-          Engineering the systems that power modern industry.
+          Research, Engineering &amp; Technology.
         </div>
-        <div style={{ color: BRAND_MUTED, fontSize: 32 }}>
-          Software · Automation · Mechanical · Forensics
+        <div style={{ color: BRAND_MUTED, fontSize: 28, letterSpacing: "0.08em" }}>
+          Independent Software Publishing · Walla Walla, WA
         </div>
       </div>
     ),

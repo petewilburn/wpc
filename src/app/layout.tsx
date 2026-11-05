@@ -12,41 +12,40 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mon
 export const metadata: Metadata = {
   metadataBase: new URL("https://wilburnpacific.com"),
   title: {
-    default: "Wilburn Pacific | Engineering & Automation",
-    template: "%s | Wilburn Pacific",
+    default: "Wilburn Pacific Company | Research, Engineering & Technology",
+    template: "%s | Wilburn Pacific Company",
   },
-  description: "Engineering dynamic systems, reliable machinery, robust software, and precision automation for mission-critical operations.",
+  description:
+    "Independent software publishing and applied technology company. Building local-first software systems for autonomous work, deterministic verification, and sovereign computing.",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Wilburn Pacific",
+    siteName: "Wilburn Pacific Company",
   },
   robots: {
     index: true,
     follow: true,
   },
-  // Google Search Console — replace with your verification code
-  // Get it from: https://search.google.com/search-console → Add Property → HTML tag method
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "",
   },
 };
 
-// JSON-LD Organization structured data for Google Knowledge Panel
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Wilburn Pacific Company",
   url: "https://wilburnpacific.com",
-  logo: "https://wilburnpacific.com/logo_teal.svg",
-  description: "Engineering dynamic systems, reliable machinery, robust software, and precision automation for mission-critical operations.",
+  logo: "https://wilburnpacific.com/logo-lockup.svg",
+  description:
+    "Independent software publishing and applied technology company headquartered in Walla Walla, Washington.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Walla Walla",
     addressRegion: "WA",
     addressCountry: "US",
   },
-  sameAs: [],
+  sameAs: ["https://jelby.ai", "https://spamblaster.org", "https://sortrs.com"],
 };
 
 export default function RootLayout({
@@ -62,11 +61,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans min-h-screen bg-background text-foreground flex flex-col">
+      <body className="font-sans min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground flex flex-col">
         <Navbar />
-        <main className="flex-1">
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
         <Footer />
         <Analytics />
         <SpeedInsights />

@@ -21,41 +21,54 @@ export function LegalModals({
     privacy: {
       title: "Privacy Policy",
       body: (
-        <div className="space-y-4 text-sm text-muted-foreground">
-          <p>Last updated: April 2026</p>
+        <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Wilburn Pacific Company</p>
           <h3 className="text-foreground font-semibold">1. Information We Collect</h3>
-          <p>We collect information you provide directly to us when using our contact forms, including your name, email address, company name, and phone number. We also collect anonymous usage data through standard web analytics.</p>
-          <h3 className="text-foreground font-semibold">2. How We Use Your Information</h3>
-          <p>We use the information we collect to respond to your inquiries, provide our consulting services, and improve our website experience. We do not sell or share your personal information with third parties for marketing purposes.</p>
-          <h3 className="text-foreground font-semibold">3. Data Security</h3>
-          <p>We implement appropriate technical and organizational measures to protect the security of your personal information. However, please be aware that no security measures are perfect or impenetrable.</p>
+          <p>
+            We collect only the information you voluntarily submit through our correspondence form, such as your name, email address, organization, and message content, along with minimal aggregate operational telemetry.
+          </p>
+          <h3 className="text-foreground font-semibold">2. How We Use Information</h3>
+          <p>
+            We use submitted correspondence solely to evaluate and respond to inquiries and to operate our published software properties. We do not sell, rent, or broker personal information to third parties.
+          </p>
+          <h3 className="text-foreground font-semibold">3. Published Software Properties</h3>
+          <p>
+            Each software system and property published by Wilburn Pacific Company maintains its own dedicated privacy documentation and architecture controls on its respective domain.
+          </p>
         </div>
       )
     },
     terms: {
       title: "Terms of Service",
       body: (
-        <div className="space-y-4 text-sm text-muted-foreground">
-          <p>Last updated: April 2026</p>
-          <h3 className="text-foreground font-semibold">1. Acceptance of Terms</h3>
-          <p>By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement.</p>
+        <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Wilburn Pacific Company</p>
+          <h3 className="text-foreground font-semibold">1. Acceptance</h3>
+          <p>
+            By accessing this website, you agree to these terms. Individual software releases published by Wilburn Pacific Company are governed by the license agreements accompanying each distribution.
+          </p>
           <h3 className="text-foreground font-semibold">2. Intellectual Property</h3>
-          <p>The website and its original content, features, and functionality are owned by Wilburn Pacific and are protected by international copyright, trademark, patent, trade secret, and other intellectual property or proprietary rights laws.</p>
-          <h3 className="text-foreground font-semibold">3. Disclaimer of Warranties</h3>
-          <p>Our website is provided "as is" without any representations or warranties, express or implied. Wilburn Pacific makes no representations or warranties in relation to this website or the information and materials provided on this website.</p>
-          <h3 className="text-foreground font-semibold">4. Limitation of Liability</h3>
-          <p>Wilburn Pacific shall not be liable for any special or consequential damages that result from the use of, or the inability to use, the materials on this site.</p>
+          <p>
+            All trademarks, emblems, software architectures, and published materials on this site are the property of Wilburn Pacific Company and are protected by applicable intellectual property laws.
+          </p>
+          <h3 className="text-foreground font-semibold">3. Limitation of Liability</h3>
+          <p>
+            This website is provided &quot;as is&quot; without warranties of any kind. Wilburn Pacific Company shall not be liable for any indirect, incidental, or consequential damages arising from your use of this website.
+          </p>
         </div>
       )
     },
     disclaimer: {
-      title: "Website Disclaimer",
+      title: "Publisher Notice",
       body: (
-        <div className="space-y-4 text-sm text-muted-foreground">
-          <p>The information contained on the Wilburn Pacific website is for general information purposes only.</p>
-          <p>Wilburn Pacific assumes no responsibility for errors or omissions in the contents on the Service.</p>
-          <p>In no event shall Wilburn Pacific be liable for any special, direct, indirect, consequential, or incidental damages or any damages whatsoever, whether in an action of contract, negligence or other tort, arising out of or in connection with the use of the Service or the contents of the Service. Wilburn Pacific reserves the right to make additions, deletions, or modification to the contents on the Service at any time without prior notice.</p>
-          <p>This website may contain links to external websites that are not provided or maintained by or in any way affiliated with Wilburn Pacific. Please note that Wilburn Pacific does not guarantee the accuracy, relevance, timeliness, or completeness of any information on these external websites.</p>
+        <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Wilburn Pacific Company</p>
+          <p>
+            Wilburn Pacific Company is an independent software publishing and applied technology company headquartered in Walla Walla, Washington.
+          </p>
+          <p>
+            Product availability, beta invitations, cryptographic release attestations, and licensing terms are published directly on each system&apos;s respective domain.
+          </p>
         </div>
       )
     }
@@ -63,11 +76,13 @@ export function LegalModals({
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+      <DialogContent className="max-w-xl max-h-[80vh] overflow-y-auto border-border bg-card text-card-foreground">
         {type && (
           <>
             <DialogHeader>
-              <DialogTitle className="text-xl">{content[type].title}</DialogTitle>
+              <DialogTitle className="font-mono text-base uppercase tracking-widest text-foreground">
+                {content[type].title}
+              </DialogTitle>
             </DialogHeader>
             <div className="mt-4">
               {content[type].body}

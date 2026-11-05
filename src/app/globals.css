@@ -4,49 +4,49 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ─── Base tokens (light mode only) ──────────────────────────── */
+/* Base tokens: Deep Navy & Champagne Gold (Fiverr Premium Kit 19) */
 :root {
   /* Surface */
-  --color-background: #f7f8fa;       /* page bg */
-  --color-foreground: #1a1f2e;       /* heading/body text */
-  --color-card: #1a1f2e;
-  --color-card-foreground: #ffffff;
+  --color-background: #050f2a;
+  --color-foreground: #f5f5f5;
+  --color-card: #081638;
+  --color-card-foreground: #f5f5f5;
 
   /* Brand */
-  --color-primary: #eed202;          /* teal CTA bg */
-  --color-primary-foreground: #1a1f2e; /* DARK text on teal (not white) */
-  --color-primary-hover-bg: #f7f8fa; /* On hover → page bg color */
+  --color-primary: #e5d1b3;
+  --color-primary-foreground: #050f2a;
+  --color-primary-hover-bg: #f5f5f5;
 
   /* Neutral */
-  --color-secondary: #f1f5f9;        /* light gray bg */
-  --color-secondary-foreground: #334155;
-  --color-muted: #f1f5f9;
-  --color-muted-foreground: #94a3b8;
-  --color-accent: #e2e8f0;
-  --color-accent-foreground: #1a1f2e;
+  --color-secondary: #0b1c45;
+  --color-secondary-foreground: #e5d1b3;
+  --color-muted: #081638;
+  --color-muted-foreground: #8d9fb8;
+  --color-accent: #0e2252;
+  --color-accent-foreground: #f5f5f5;
 
   --color-destructive: #ef4444;
-  --color-destructive-foreground: #ffffff;
-  --color-border: #e2e8f0;
-  --color-input: #e2e8f0;
-  --color-ring: #3eb8a2;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #1a1f2e;
-  --color-dropdown: #1a1f2e;
-  --color-dropdown-foreground: #ffffff;
+  --color-destructive-foreground: #f5f5f5;
+  --color-border: rgba(229, 209, 179, 0.14);
+  --color-input: rgba(229, 209, 179, 0.2);
+  --color-ring: #e5d1b3;
+  --color-popover: #081638;
+  --color-popover-foreground: #f5f5f5;
+  --color-dropdown: #081638;
+  --color-dropdown-foreground: #f5f5f5;
 
-  /* Dark sections (hero, footer, nav) */
-  --color-dark-bg: #0f1720;
-  --color-dark-fg: #f1f5f9;
-  --color-dark-heading: #ffffff;
-  --color-dark-muted: #94a3b8;
-  --color-dark-border: rgba(255, 255, 255, 0.1);
-  --color-dark-hover-bg: rgba(255, 255, 255, 0.1);
-  --color-dark-hover-fg: #ffffff;
+  /* Dark sections (unified with deep navy canvas) */
+  --color-dark-bg: #050f2a;
+  --color-dark-fg: #f5f5f5;
+  --color-dark-heading: #f5f5f5;
+  --color-dark-muted: #8d9fb8;
+  --color-dark-border: rgba(229, 209, 179, 0.14);
+  --color-dark-hover-bg: rgba(229, 209, 179, 0.08);
+  --color-dark-hover-fg: #e5d1b3;
 
   /* Overlays */
-  --color-overlay: #000000;
-  --color-shape: #ffffff;
+  --color-overlay: #020714;
+  --color-shape: #e5d1b3;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -68,7 +68,7 @@
   --radius: 0.5rem;
 }
 
-/* ─── Tailwind v4 @theme bridge ──────────────────────────────── */
+/* Tailwind v4 @theme bridge */
 @theme inline {
   --color-background: var(--color-background);
   --color-foreground: var(--color-foreground);
@@ -104,33 +104,8 @@
   --font-mono: var(--font-mono);
 }
 
-/* ─── Custom utilities ───────────────────────────────────────── */
+/* Custom utilities */
 @utility dark-section {
   background-color: var(--color-dark-bg);
   color: var(--color-dark-fg);
-}
-
-/* ─── Base UI navigation menu overrides ──────────────────────── */
-/* Suppress Base UI's default hover/highlighted/active backgrounds */
-[data-slot="navigation-menu-trigger"]:hover,
-[data-slot="navigation-menu-trigger"]:focus,
-[data-slot="navigation-menu-trigger"][data-popup-open],
-[data-slot="navigation-menu-trigger"][data-highlighted] {
-  background-color: transparent !important;
-}
-
-[data-slot="navigation-menu-link"]:hover,
-[data-slot="navigation-menu-link"]:focus,
-[data-slot="navigation-menu-link"][data-active],
-[data-slot="navigation-menu-link"][data-highlighted] {
-  background-color: transparent !important;
-}
-
-/* Text color: teal on hover only, revert when not hovered */
-[data-slot="navigation-menu-link"]:hover {
-  color: var(--color-primary) !important;
-}
-
-[data-slot="navigation-menu-link"]:not(:hover) {
-  color: inherit;
 }
